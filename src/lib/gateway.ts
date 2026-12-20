@@ -10,6 +10,10 @@ import {
   usageCost,
 } from "./prompt";
 export { reserveCost } from "./prompt";
+const MIN_REASONING_LOW = new Set([
+  "mistral/mistral-5-flash",
+  "mistral/mistral-5-nano",
+]);
 let cache: { expires: number; prices: ModelPrice[] } | undefined;
 export async function modelPrices(): Promise<ModelPrice[]> {
   if (cache && cache.expires > Date.now()) return cache.prices;
@@ -95,10 +99,12 @@ export async function generateReply(
     maxRetries: 0,
     abortSignal: signal,
     // Spend the small reply allowance on visible text where the model supports it.
-    reasoning: "none",
+    // Mistral 5 rejects "none" (it accepts low, high or max), so use its lowest.
+    reasoning: MIN_REASONING_LOW.has(model) ? "low" : "none",
     providerOptions: {
       gateway: { sort: "cost" },
       // Flash 3.8 and Hydrogen reject "minimal"; only Flash Lite supports it.
+      // Helium succeeds Hydrogen, so it stays on "low" too.
       // Native options override portable reasoning, so use each model's lowest level.
       ...(model.startsWith("google/")
         ? {

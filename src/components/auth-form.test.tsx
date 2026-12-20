@@ -45,7 +45,16 @@ describe("disabled models and authentication showcase", () => {
     expect(html).toContain("Continue with Google");
     expect(html).toContain('type="email"');
   });
-  it.each(["google/gemini-4-hydrogen", "google/gemini-3.8-flash"])(
+  it.each([
+    "google/gemini-4-hydrogen",
+    "google/gemini-helium",
+    "google/gemini-3.8-flash",
+    "meta/muse-ember-1.1",
+    "mistral/mistral-5-nano",
+    "mistral/mistral-5-flash",
+    "deepseek/deepseek-v4.1-flash-1214",
+    "alibaba/qwen4-35b-a3b",
+  ])(
     "makes %s available for new selections",
     (id) => {
       expect(ENABLED_MODEL_CHOICES.some((model) => model.id === id)).toBe(true);
