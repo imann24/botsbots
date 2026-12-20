@@ -21,7 +21,13 @@ const room = {
   settings: DEFAULT_SETTINGS,
 } as Room;
 describe("spend controls", () => {
-  it.each(["google/gemini-4-hydrogen", "google/gemini-3.8-flash"] as const)(
+  it.each([
+    "google/gemini-4-hydrogen",
+    "google/gemini-helium",
+    "google/gemini-3.8-flash",
+    "mistral/mistral-5-flash",
+    "mistral/mistral-5-nano",
+  ] as const)(
     "reserves the complete output allowance including required thinking for %s",
     (model) => {
       const price = { id: model, input: 0.000001, output: 0.000005 };

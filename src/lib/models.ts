@@ -1,5 +1,5 @@
 // Curated from https://ai-gateway.vercel.sh/v1/models and Vercel model pages.
-// Reviewed 2026-11-11. Runtime pricing is fetched separately; never trust client prices.
+// Reviewed 2026-12-20. Runtime pricing is fetched separately; never trust client prices.
 export const MODEL_CHOICES = [
   {
     id: "openai/gpt-6-luna",
@@ -65,14 +65,38 @@ export const MODEL_CHOICES = [
     },
   },
   {
+    id: "google/gemini-helium",
+    name: "Gemini Helium",
+    provider: "Google",
+    tier: "Mid",
+  },
+  {
     id: "meta/muse-ember",
     name: "Muse Ember",
     provider: "Meta",
     tier: "Small",
   },
   {
+    id: "meta/muse-ember-1.1",
+    name: "Muse Ember 1.1",
+    provider: "Meta",
+    tier: "Small",
+  },
+  {
     id: "mistral/ministral-14b",
     name: "Ministral 14B",
+    provider: "Mistral",
+    tier: "Small",
+  },
+  {
+    id: "mistral/mistral-5-nano",
+    name: "Mistral 5 Nano",
+    provider: "Mistral",
+    tier: "Small",
+  },
+  {
+    id: "mistral/mistral-5-flash",
+    name: "Mistral 5 Flash",
     provider: "Mistral",
     tier: "Small",
   },
@@ -91,11 +115,23 @@ export const MODEL_CHOICES = [
     featured: { order: 5 },
   },
   {
+    id: "deepseek/deepseek-v4.1-flash-1214",
+    name: "DeepSeek V4.1 Flash 1214",
+    provider: "DeepSeek",
+    tier: "Small",
+  },
+  {
     id: "alibaba/qwen3.8-flash",
     name: "Qwen 3.8 Flash",
     provider: "Alibaba",
     tier: "Small",
     featured: { order: 6 },
+  },
+  {
+    id: "alibaba/qwen4-35b-a3b",
+    name: "Qwen 4 35B A3B",
+    provider: "Alibaba",
+    tier: "Small",
   },
   {
     id: "amazon/nova-2-lite",

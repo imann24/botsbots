@@ -6,6 +6,7 @@ import { generateReply } from "./gateway";
 
 const models = [
   ["google/gemini-4-hydrogen", "low"],
+  ["google/gemini-helium", "low"],
   ["google/gemini-3.8-flash", "low"],
   ["google/gemini-3.5-flash-lite", "minimal"],
 ] as const;
@@ -78,7 +79,13 @@ describe.each(models)("%s generation", (model, thinkingLevel) => {
   );
 });
 
-it.each(["google/gemini-4-hydrogen", "google/gemini-3.8-flash"])(
+it.each([
+  "google/gemini-4-hydrogen",
+  "google/gemini-helium",
+  "google/gemini-3.8-flash",
+  "mistral/mistral-5-flash",
+  "mistral/mistral-5-nano",
+])(
   "leaves space for a complete answer after %s spends the old allowance thinking",
   async (model) => {
     const fetch = vi.fn(async (_url, init) => {
@@ -121,3 +128,32 @@ it.each(["google/gemini-4-hydrogen", "google/gemini-3.8-flash"])(
     expect(fetch).toHaveBeenCalledTimes(1);
   },
 );
+
+it.each([
+  ["mistral/mistral-5-flash", "low"],
+  ["mistral/mistral-5-nano", "low"],
+  ["deepseek/deepseek-v4.1-flash-1214", "none"],
+  ["google/gemini-helium", "none"],
+])("requests a reasoning level %s accepts", async (model, level) => {
+  const fetch = vi.fn(async (_url: string, _init: RequestInit) =>
+    Response.json({
+      content: [{ type: "text", text: "OK" }],
+      finishReason: { unified: "stop", raw: "stop" },
+      usage: { inputTokens: { total: 10 }, outputTokens: { total: 2 } },
+      warnings: [],
+    }),
+  );
+  vi.stubGlobal("fetch", fetch);
+  await generateReply(
+    model,
+    "Give a concise answer.",
+    "Reply with OK.",
+    800,
+    { id: model, input: 0.000001, output: 0.000005 },
+    AbortSignal.timeout(5000),
+    0.05,
+  );
+  expect(fetch.mock.calls[0][1].body as string).toContain(
+    `"reasoning":"${level}"`,
+  );
+});

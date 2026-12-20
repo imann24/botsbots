@@ -5,12 +5,17 @@ export const INPUT_RESERVATION_TOKENS = 32000;
 export function outputTokenLimit(model: string, maxTokens: number) {
   // These models cannot disable thinking. It shares the provider's output cap,
   // so reserve bounded headroom without increasing the requested answer length.
-  const thinkingHeadroom =
-    model === "google/gemini-4-hydrogen" || model === "google/gemini-3.8-flash"
-      ? 4096
-      : 0;
+  const thinkingHeadroom = ALWAYS_THINKING_MODELS.has(model) ? 4096 : 0;
   return maxTokens + thinkingHeadroom;
 }
+const ALWAYS_THINKING_MODELS = new Set([
+  "google/gemini-4-hydrogen",
+  "google/gemini-helium",
+  "google/gemini-3.8-flash",
+  // Mistral 5 always reasons (low, high or max effort).
+  "mistral/mistral-5-flash",
+  "mistral/mistral-5-nano",
+]);
 export function replyWordTarget(maxTokens: number) {
   // Leave room for tokenization, Markdown, and models that require reasoning.
   return Math.max(25, Math.min(160, Math.floor(maxTokens * 0.22)));
